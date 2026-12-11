@@ -10,7 +10,7 @@
         @endif
 
         <label>Nomor Induk</label>
-        <input type="text" name="nomor_induk"
+        <input type="number" name="nomor_induk"
             value="{{ old('nomor_induk', $data->nomor_induk ?? '') }}">
         @error('nomor_induk')
             <div class="error">{{ $message }}</div>

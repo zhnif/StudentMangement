@@ -1,28 +1,48 @@
 
 @extends('layouts.app')
 
-@section('title', 'Data Siswa')
+@section('title', 'Dashboard Siswa')
 
 @section('content')
 
-<div class="card">
-    <h2>Manajemen Data Siswa</h2>
-    <p>Kelola seluruh informasi data siswa.</p>
+<div class="glass card">
+    <p style="color:#0F766E;font-weight:700;font-size:12px">
+        OVERVIEW / STUDENT DATABASE
+    </p>
 
-    <a href="{{ route('siswa.create') }}"
-       class="btn primary">
-        + Tambah Siswa
-    </a>
+    <h2 style="margin-top:12px">
+        Student Management
+    </h2>
+
+    <p>
+        Kelola informasi siswa dalam satu dashboard.
+    </p>
+
+    <div style="margin-top:22px">
+        <a href="{{ route('siswa.create') }}"
+           class="btn primary">
+            + Tambah Siswa
+        </a>
+    </div>
 </div>
 
-<div class="card">
+<div class="glass card" id="database">
+    <h2>Data Siswa</h2>
 
-    <form action="{{ route('siswa.index') }}" method="GET">
+    <p style="margin-bottom:20px">
+        Daftar seluruh siswa yang terdaftar.
+    </p>
+
+    <form action="{{ route('siswa.index') }}"
+          method="GET"
+          style="display:flex;gap:10px;flex-wrap:wrap">
+
         <input
             type="text"
             name="search"
             placeholder="Cari nama atau nomor induk..."
             value="{{ $search }}"
+            style="flex:1;min-width:180px;margin:0"
         >
 
         <button class="btn primary">
@@ -35,13 +55,14 @@
         </a>
     </form>
 
-    <div class="table-wrap">
+    <div class="table-wrap" style="margin-top:22px">
+
         <table>
             <thead>
                 <tr>
                     <th>No</th>
                     <th>Nomor Induk</th>
-                    <th>Nama</th>
+                    <th>Nama Lengkap</th>
                     <th>Email</th>
                     <th>Aksi</th>
                 </tr>
@@ -49,51 +70,64 @@
 
             <tbody>
                 @forelse($siswa as $item)
+
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $item->nomor_induk }}</td>
-                        <td>{{ $item->nama_lengkap }}</td>
-                        <td>{{ $item->email }}</td>
                         <td>
-                            <a href="{{ route('siswa.show', $item->id) }}"
-                               class="btn success">
-                                Detail
-                            </a>
+                            <strong>{{ $item->nama_lengkap }}</strong>
+                        </td>
+                        <td>{{ $item->email }}</td>
 
-                            <a href="{{ route('siswa.edit', $item->id) }}"
-                               class="btn primary">
-                                Edit
-                            </a>
+                        <td>
+                            <div class="actions">
 
-                            <form action="{{ route('siswa.destroy', $item->id) }}"
-                                  method="POST"
-                                  style="display:inline"
-                                  onsubmit="return confirm('Hapus data ini?')">
+                                <a href="{{ route('siswa.show', $item->id) }}"
+                                   class="btn success">
+                                    Detail
+                                </a>
 
-                                @csrf
-                                @method('DELETE')
+                                <a href="{{ route('siswa.edit', $item->id) }}"
+                                   class="btn primary">
+                                    Edit
+                                </a>
 
-                                <button class="btn danger">
-                                    Hapus
-                                </button>
-                            </form>
+                                <form
+                                    action="{{ route('siswa.destroy', $item->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Hapus data siswa?')">
+
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button class="btn danger">
+                                        Hapus
+                                    </button>
+                                </form>
+
+                            </div>
                         </td>
                     </tr>
+
                 @empty
+
                     <tr>
-                        <td colspan="5">
+                        <td colspan="5" style="text-align:center;padding:35px">
                             Belum ada data siswa.
                         </td>
                     </tr>
+
                 @endforelse
             </tbody>
         </table>
+
     </div>
 
-    <div style="margin-top:20px">
+    <div class="pagination">
         {{ $siswa->links() }}
     </div>
 
 </div>
 
 @endsection
+
